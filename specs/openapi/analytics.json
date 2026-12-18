@@ -23,15 +23,11 @@
       }
     }
   ],
-  "security": [
-    {}
-  ],
+  "security": [{}],
   "paths": {
     "/customer_service_metric/{customer_service_metric_type}/{evaluation_type}": {
       "get": {
-        "tags": [
-          "customer_service_metric"
-        ],
+        "tags": ["customer_service_metric"],
         "description": "Use this method to retrieve a seller's performance and rating for the customer service metric.  <br><br>Control the response from the <b>getCustomerServiceMetric</b> method using the following path and query parameters: <ul><li><b>customer_service_metric_type</b> controls the type of customer service transactions evaluated for the metric rating.</li> <li><b>evaluation_type</b> controls the period you want to review.</li> <li><b>evaluation_marketplace_id</b> specifies the target marketplace for the evaluation.</li></ul> Currently, metric data is returned for only peer benchmarking. For details on the workings of peer benchmarking, see <a href=\"https://www.ebay.com/help/policies/selling-policies/seller-performance-policy/service-metrics-policy?id=4769\" title=\"eBay Help pages\" target=\"_blank\">Service metrics policy</a>.  <br><br>For details on using and understanding the response from this method, see <a href=\"/api-docs/sell/static/performance/customer-service-metric.html\" title=\"Selling Integration Guide\" target=\"_blank\">Interpreting customer service metric ratings</a>.",
         "operationId": "getCustomerServiceMetric",
         "parameters": [
@@ -42,10 +38,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "enum": [
-                "ITEM_NOT_AS_DESCRIBED",
-                "ITEM_NOT_RECEIVED"
-              ]
+              "enum": ["ITEM_NOT_AS_DESCRIBED", "ITEM_NOT_RECEIVED"]
             },
             "style": "simple",
             "explode": false
@@ -57,10 +50,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "enum": [
-                "CURRENT",
-                "PROJECTED"
-              ]
+              "enum": ["CURRENT", "PROJECTED"]
             },
             "style": "simple",
             "explode": false
@@ -273,9 +263,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"]
           }
         ],
         "summary": "Retrieves the seller's customer service performance for the specified metric type and eBay marketplace."
@@ -283,9 +271,7 @@
     },
     "/seller_standards_profile": {
       "get": {
-        "tags": [
-          "seller_standards_profile"
-        ],
+        "tags": ["seller_standards_profile"],
         "description": "This call retrieves all the standards profiles for the associated seller.  <br><br>A <i>standards profile </i> is a set of eBay seller metrics and the seller's associated compliance values (either <code>TOP_RATED</code>, <code>ABOVE_STANDARD</code>, or <code>BELOW_STANDARD</code>).  <br><br>A seller's multiple profiles are distinguished by two criteria, a \"program\" and a \"cycle.\" A profile's <i>program </i> is one of three regions where the seller may have done business, or <code>PROGRAM_GLOBAL</code> to indicate all marketplaces where the seller has done business. The <i>cycle</i> value specifies whether the standards compliance values were determined at the last official eBay evaluation or at the time of the request.<br><br>For more information on the interpreting the response payload of this method, see <a href=\"/api-docs/sell/static/performance/seller-standards.html\" target=\"_blank\">Seller standards profile</a>.",
         "operationId": "findSellerStandardsProfiles",
         "responses": {
@@ -336,18 +322,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"]
           }
         ]
       }
     },
     "/seller_standards_profile/{program}/{cycle}": {
       "get": {
-        "tags": [
-          "seller_standards_profile"
-        ],
+        "tags": ["seller_standards_profile"],
         "description": "This call retrieves a single standards profile for the associated seller.  <br><br>A <i>standards profile </i> is a set of eBay seller metrics and the seller's associated compliance values (either <code>TOP_RATED</code>, <code>ABOVE_STANDARD</code>, or <code>BELOW_STANDARD</code>).  <br><br>A seller can have multiple profiles distinguished by two criteria, a \"program\" and a \"cycle.\" A profile's <i>program </i> is one of three regions where the seller may have done business, or <code>PROGRAM_GLOBAL</code> to indicate all marketplaces where the seller has done business. The <i>cycle</i> value specifies whether the standards compliance values were determined at the last official eBay evaluation (<code>CURRENT</code>) or at the time of the request (<code>PROJECTED</code>). Both cycle and a program values are required URI parameters for this method.<br><br>For more information on the interpreting the response payload of this method, see <a href=\"/api-docs/sell/static/performance/seller-standards.html\" target=\"_blank\">Seller standards profile</a>.",
         "operationId": "getSellerStandardsProfile",
         "parameters": [
@@ -461,18 +443,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"]
           }
         ]
       }
     },
     "/traffic_report": {
       "get": {
-        "tags": [
-          "traffic_report"
-        ],
+        "tags": ["traffic_report"],
         "description": "This method returns a report that details the user traffic received by a seller's listings. <br><br>A traffic report gives sellers the ability to review how often their listings appeared on eBay, how many times their listings are viewed, and how many purchases were made. The report also returns the report's start and end dates, and the date the information was last updated.  <br><br>For more information, see <a href=\"/api-docs/sell/static/performance/traffic-report.html\" target=\"_blank\">Traffic report details</a>",
         "operationId": "getTrafficReport",
         "parameters": [
@@ -710,9 +688,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.analytics.readonly"]
           }
         ]
       }
@@ -721,11 +697,7 @@
   "components": {
     "schemas": {
       "ApiMetric": {
-        "required": [
-          "benchmark",
-          "metricKey",
-          "value"
-        ],
+        "required": ["benchmark", "metricKey", "value"],
         "type": "object",
         "properties": {
           "benchmark": {
@@ -763,17 +735,12 @@
       "BenchmarkTypeEnum": {
         "type": "string",
         "description": "This enumerated type defines the different benchmark types supported by the <b>getCustomerServiceMetric</b> method.  <br><br>Currently, only <code>PEER_BENCHMARK</code> is supported. | - **PEER_BENCHMARK**: This type signifies the benchmark rating is calculated by comparing the seller's rate of requests for <code>ITEM_NOT_RECEIVED</code> or <code>ITEM_NOT_AS_DESCRIBED</code> transactions to the rate of requests received by the group of sellers offering similar products under similar circumstances (including the selling price, terms of sale, and shipping destination).<br><br>For more details, see <a href=\"https://www.ebay.com/help/selling/selling/monitor-service-metrics?id=4785#section1\" target=\"_blank\">Peer benchmarks</a>.",
-        "enum": [
-          "PEER_BENCHMARK"
-        ]
+        "enum": ["PEER_BENCHMARK"]
       },
       "CustomerServiceMetricTypeEnum": {
         "type": "object",
         "description": "This enumerated type defines the type of customer service metric. | - **ITEM_NOT_AS_DESCRIBED**: The metric rating is based on Item not as described (INAD) transactions. - **ITEM_NOT_RECEIVED**: The metric rating is based on Item not received (INR) transactions.",
-        "enum": [
-          "ITEM_NOT_AS_DESCRIBED",
-          "ITEM_NOT_RECEIVED"
-        ]
+        "enum": ["ITEM_NOT_AS_DESCRIBED", "ITEM_NOT_RECEIVED"]
       },
       "Cycle": {
         "type": "object",
@@ -796,18 +763,11 @@
       "CycleTypeEnum": {
         "type": "string",
         "description": "This enumerated type defines the allowable cycle types. | - **CURRENT**: Indicates the evaluation that determines your currently effective seller level. - **PROJECTED**: Indicates the seller's profile level that will take effect on the next evaluation period, as calculated at the time of the request.",
-        "enum": [
-          "CURRENT",
-          "PROJECTED"
-        ]
+        "enum": ["CURRENT", "PROJECTED"]
       },
       "Definition": {
         "type": "object",
-        "required": [
-          "dataType",
-          "key",
-          "localizedName"
-        ],
+        "required": ["dataType", "key", "localizedName"],
         "properties": {
           "dataType": {
             "description": "Indicates the data type of the returned dimension. For example, if the <b>dimension</b> is <code>day</code>, the data type is <code>DATE</code>.",
@@ -826,11 +786,7 @@
       },
       "Dimension": {
         "type": "object",
-        "required": [
-          "dimensionKey",
-          "name",
-          "value"
-        ],
+        "required": ["dimensionKey", "name", "value"],
         "properties": {
           "dimensionKey": {
             "description": "This enum defines the basis against which the seller's customer service metric is measured.  <br><br>The value of this field gets set according to the value of the <b>customer_service_metric_type</b> input parameter. The following input configurations return the responses shown: <ul><li><code>ITEM_NOT_AS_DESCRIBED</code> &ndash; Returns benchmark ratings based on L1 listing categories, so the result shows metrics where the <b>dimensionKey</b> is set to <code>LISTING_CATEGORY</code>.</li>  <li><code>ITEM_NOT_RECEIVED</code> &ndash; Returns benchmark ratings based on world shipping regions, so the result shows metrics where the <b>dimensionKey</b> is set to <code>SHIPPING_REGION</code>.</li></ul><br>The shipping region is indicated by the associated <b>value</b> field. For specifics on world shipping regions, see the FAQ section on the following page: <a href=\"https://www.ebay.com/help/selling/selling/monitor-service-metrics?id=4785\" title=\"eBay Help page\" target=\"_blank\">Monitor your service metrics</a>",
@@ -849,10 +805,7 @@
       },
       "DimensionMetric": {
         "type": "object",
-        "required": [
-          "dimension",
-          "metrics"
-        ],
+        "required": ["dimension", "metrics"],
         "properties": {
           "dimension": {
             "description": "This type defines the \"dimension,\" or attributes, against which the associated customer service metric values and benchmark ratings are based.  <br><br>The <b>dimensionKey</b> value is set according to the <b>customer_service_metric_type</b> request parameter and the values in the associated <b>name</b>/<b>value</b> pairs relate to the <b>dimensionKey</b> that's being used to calculate the benchmark rating.",
@@ -871,10 +824,7 @@
       "DimensionTypeEnum": {
         "type": "string",
         "description": "This enum type defines the supported <b>dimensionType</b> values. | -**LISTING_CATEGORY**: This dimension type indicates the values in the associated <b>metric</b> container are based on transactions in the Level 1 (L1) listing categories in which the seller is active. When <code>ITEM_NOT_AS_DESCRIBED</code> is specified as the metric type in the request, the service sets <b>dimensionKey</b> to this value. - **SHIPPING_REGION**: This dimension type indicates the values in the associated <b>metric</b> container are based on transactions that were shipped to distinct world shipping regions.<br><br>When <code>ITEM_NOT_RECEIVED</code> is specified as the metric type in the request, the service sets <b>dimensionKey</b> to this value.<br><br>For details on the shipping regions, see the FAQ section on the following page: <a href=\"https://www.ebay.com/help/selling/selling/monitor-service-metrics?id=4785\" target=\"_blank\">Monitor your service metrics</a>.",
-        "enum": [
-          "LISTING_CATEGORY",
-          "SHIPPING_REGION"
-        ]
+        "enum": ["LISTING_CATEGORY", "SHIPPING_REGION"]
       },
       "Distribution": {
         "type": "object",
@@ -1000,16 +950,12 @@
           "name": {
             "type": "string",
             "description": "The name of the parameter that caused the error.",
-            "examples": [
-              "categoryId"
-            ]
+            "examples": ["categoryId"]
           },
           "value": {
             "type": "string",
             "description": "The value of the parameter that caused the error.",
-            "examples": [
-              "1234"
-            ]
+            "examples": ["1234"]
           }
         },
         "description": "Used to specify information relevant to the end user/client."
@@ -1030,12 +976,7 @@
       },
       "EvaluationCycle": {
         "type": "object",
-        "required": [
-          "endDate",
-          "evaluationDate",
-          "evaluationType",
-          "startDate"
-        ],
+        "required": ["endDate", "evaluationDate", "evaluationType", "startDate"],
         "properties": {
           "endDate": {
             "type": "string",
@@ -1059,10 +1000,7 @@
       "EvaluationTypeEnum": {
         "type": "string",
         "description": "This enumerated type defines the different available values for the type of evaluation you want to retrieve. | - **CURRENT**: This is a monthly evaluation that occurs on 20th of every month. - **PROJECTED**: This is a daily evaluation that provides a projection of how the seller is currently performing with regards to the upcoming evaluation period.",
-        "enum": [
-          "CURRENT",
-          "PROJECTED"
-        ]
+        "enum": ["CURRENT", "PROJECTED"]
       },
       "FilterField": {
         "type": "object",
@@ -1108,9 +1046,7 @@
       },
       "GetCustomerServiceMetricResponse": {
         "type": "object",
-        "required": [
-          "evaluationCycle"
-        ],
+        "required": ["evaluationCycle"],
         "properties": {
           "dimensionMetrics": {
             "type": "array",
@@ -1132,10 +1068,7 @@
       },
       "Header": {
         "type": "object",
-        "required": [
-          "dimensionKeys",
-          "metrics"
-        ],
+        "required": ["dimensionKeys", "metrics"],
         "properties": {
           "dimensionKeys": {
             "type": "array",
@@ -1203,10 +1136,7 @@
       },
       "Metadata": {
         "type": "object",
-        "required": [
-          "metadataHeader",
-          "metadataRecords"
-        ],
+        "required": ["metadataHeader", "metadataRecords"],
         "properties": {
           "metadataHeader": {
             "description": "The container that returns the <b>dimensionKeys</b> and <b>metrics</b> headers for the report.",
@@ -1224,10 +1154,7 @@
       },
       "MetadataHeader": {
         "type": "object",
-        "required": [
-          "key",
-          "metadataKeys"
-        ],
+        "required": ["key", "metadataKeys"],
         "properties": {
           "key": {
             "type": "string",
@@ -1245,10 +1172,7 @@
       },
       "MetadataRecord": {
         "type": "object",
-        "required": [
-          "metadataValues",
-          "value"
-        ],
+        "required": ["metadataValues", "value"],
         "properties": {
           "metadataValues": {
             "type": "array",
@@ -1266,10 +1190,7 @@
       },
       "MetricBenchmark": {
         "type": "object",
-        "required": [
-          "basis",
-          "rating"
-        ],
+        "required": ["basis", "rating"],
         "properties": {
           "adjustment": {
             "description": "If this field is present, it indicates that the rating given to the seller was \"adjusted\" for one reason or another.  <br><br>If eBay determines that the normal rating of a seller is impacted by circumstances beyond their control, they can issue an override to adjust the rating given to the seller.",
@@ -1310,12 +1231,7 @@
       "ProgramEnum": {
         "type": "string",
         "description": "This enumerated type defines the regions to which a profile can apply. | - **PROGRAM_DE**: Indicates the program region is Germany, which includes DE (Germany), AT (Austria), and CH (Switzerland). - **PROGRAM_UK**: Indicates the program region is the United Kingdom, which includes both UK (United Kingdom) and IE (Ireland). - **PROGRAM_US**: Indicates the program region is the United States, which includes US (the United States) and US MOTORS. - **PROGRAM_GLOBAL**: Includes all defined programs, plus any marketplace countries where a seller has conducted business.",
-        "enum": [
-          "PROGRAM_DE",
-          "PROGRAM_UK",
-          "PROGRAM_US",
-          "PROGRAM_GLOBAL"
-        ]
+        "enum": ["PROGRAM_DE", "PROGRAM_UK", "PROGRAM_US", "PROGRAM_GLOBAL"]
       },
       "RangeValue": {
         "type": "object",
@@ -1346,27 +1262,16 @@
       "RatingAdjustmentTypeEnum": {
         "type": "string",
         "description": "This enumerated type defines the different classes of adjustments that can impact the rating given to a seller. | - **OVERRIDE**: An adjustment was made due to a system override.<br><br>If eBay determines that the calculated rating of a seller is impacted by circumstances beyond the normal control of the seller, they can issue an override to adjust the rating given to the seller.",
-        "enum": [
-          "OVERRIDE"
-        ]
+        "enum": ["OVERRIDE"]
       },
       "RatingTypeEnum": {
         "type": "string",
         "description": "This enumerated type defines the possible rating values that can be given to a seller for the associated dimension. | - **LOW**: Indicates the deviation between the seller's metric rating compared to the benchmark rating is LOW. This is the best rating. - **AVERAGE**: Indicates the deviation between the seller's metric rating compared to the benchmark rating is AVERAGE. - **HIGH**: Indicates the deviation between the seller's metric rating compared to the benchmark rating is HIGH. - **VERY_HIGH**: Indicates the deviation between the seller's metric rating compared to the benchmark rating is VERY HIGH. - **NOT_APPLICABLE**: The seller does not have a rating for this dimension.<br><br>eBay does not provide a rating if there is not enough data to rate a seller. For example, the seller might not have the minimum number of transactions for the associated dimension, or there might not be enough sellers in the peer group to calculate a peer rating.",
-        "enum": [
-          "LOW",
-          "AVERAGE",
-          "HIGH",
-          "VERY_HIGH",
-          "NOT_APPLICABLE"
-        ]
+        "enum": ["LOW", "AVERAGE", "HIGH", "VERY_HIGH", "NOT_APPLICABLE"]
       },
       "Record": {
         "type": "object",
-        "required": [
-          "dimensionValues",
-          "metricValues"
-        ],
+        "required": ["dimensionValues", "metricValues"],
         "properties": {
           "dimensionValues": {
             "type": "array",
@@ -1453,23 +1358,12 @@
       "SrlDataTypeEnum": {
         "type": "object",
         "description": "This enumerated type defines the types of the data returned in a traffic report. | - **NUMBER**:Indicates the value is a number value. - **STRING**: Indicates the value is a string. - **DATE**: Indicates the value is a date.",
-        "enum": [
-          "NUMBER",
-          "STRING",
-          "DATE"
-        ]
+        "enum": ["NUMBER", "STRING", "DATE"]
       },
       "SspDataTypeEnum": {
         "type": "object",
         "description": "This enumerated type defines the supported data types. | - **AMOUNT**: Indicates the data type is an amount value. - **BOOLEAN**: Indicates the data type is a boolean value. - **DATE**: Indicates the data type is a date value. - **FRACTION**: Indicates the data type is a fraction value. - **NUMBER**: Indicates the data type is a number value. - **STRING**: Indicates the data type is a string value. ",
-        "enum": [
-          "AMOUNT",
-          "BOOLEAN",
-          "DATE",
-          "FRACTION",
-          "NUMBER",
-          "STRING"
-        ]
+        "enum": ["AMOUNT", "BOOLEAN", "DATE", "FRACTION", "NUMBER", "STRING"]
       },
       "SspMetric": {
         "type": "object",
@@ -1520,11 +1414,7 @@
       "StandardsLevelEnum": {
         "type": "string",
         "description": "This enumerated type defines the eBay seller ratings. | - **TOP_RATED**: Indicates the seller or metric meets the Top Rated requirement. - **ABOVE_STANDARD**: Indicates the seller or metric meets the Above Standard requirement. - **BELOW_STANDARD**: Indicates the seller or metric does not meet the minimum standards performance requirement. ",
-        "enum": [
-          "TOP_RATED",
-          "ABOVE_STANDARD",
-          "BELOW_STANDARD"
-        ]
+        "enum": ["TOP_RATED", "ABOVE_STANDARD", "BELOW_STANDARD"]
       },
       "StandardsProfile": {
         "type": "object",
@@ -1561,10 +1451,7 @@
       },
       "Value": {
         "type": "object",
-        "required": [
-          "applicable",
-          "value"
-        ],
+        "required": ["applicable", "value"],
         "properties": {
           "applicable": {
             "type": "boolean",
@@ -1610,44 +1497,32 @@
             "type": "integer",
             "format": "int64",
             "description": "uniquely identifying the error within its Domain.",
-            "examples": [
-              10001
-            ]
+            "examples": [10001]
           },
           "domain": {
             "type": "string",
             "description": "The domain your service/application is in",
-            "examples": [
-              "Selling"
-            ]
+            "examples": ["Selling"]
           },
           "subdomain": {
             "type": "string",
             "description": "Name of the subsystem or subdivision of the domain",
-            "examples": [
-              "Seller Marketing"
-            ]
+            "examples": ["Seller Marketing"]
           },
           "category": {
             "type": "string",
             "description": "The error's type, with allowed values APPLICATION, BUSINESS, or REQUEST",
-            "examples": [
-              "REQUEST"
-            ]
+            "examples": ["REQUEST"]
           },
           "message": {
             "type": "string",
             "description": "A device agnostic message that is end user and app developer friendly. It should explain what the error or warning is, and how it can be fixed (in a general sense). The value MUST be limited to 50 or fewer characters. If applicable, it must also be localized in the end user's requested locale. Refer to Section 6, Error Message Content and Localization.",
-            "examples": [
-              "Bad Request"
-            ]
+            "examples": ["Bad Request"]
           },
           "longMessage": {
             "type": "string",
             "description": "An expanded version of message that SHOULD be limited to about 100-200 characters.",
-            "examples": [
-              "Bad Request. Invalid Sale Format"
-            ]
+            "examples": ["Bad Request. Invalid Sale Format"]
           },
           "inputRefIds": {
             "type": "array",
